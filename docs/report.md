@@ -2,7 +2,7 @@
 
 ## Summary
 
-AeroLock is a fully completed, production-ready, high-performance flight booking backend MVP. It features robust gRPC microservices, Redis caching and locking, automated CI/CD pipelines, and is successfully deployed to a live Azure Kubernetes (K3s) cluster.
+AeroLock is a fully completed, production-ready, high-performance flight booking backend MVP. It features robust gRPC microservices, Redis caching and locking, and automated CI/CD pipelines.
 
 ---
 
@@ -26,14 +26,13 @@ AeroLock has robust, fully verified test suites:
 *   **TruffleHog Scanner**: Integrated secret scanning to ensure no developer credentials leak to GitHub.
 *   **Docker CD Publish**: Automatically builds service Docker images on merge to `main` and pushes them to GitHub Container Registry (`ghcr.io/hazalkoom/aerolock-*`).
 
-### 4. Cloud Deployment (Azure & Kubernetes)
-*   **Host**: Running on an **Azure Virtual Machine** (`Standard_B2als_v2` with 2 vCPUs and 4 GiB of RAM) located in Sweden Central.
-*   **Kubernetes Configuration**: Configured with **K3s (lightweight Kubernetes)** utilizing Traefik Ingress.
+### 4. Deployment Packaging (Azure & Kubernetes)
+*   **Host target**: The manifests are written for a single **Azure Virtual Machine** (`Standard_B2als_v2` with 2 vCPUs and 4 GiB of RAM) in Sweden Central running **K3s (lightweight Kubernetes)** with Traefik Ingress.
+*   **Kubernetes Configuration**: Kustomize manifests in `k8s/` (base resources plus `dev` and `prod` overlays).
 *   **Deployments**:
-    *   `postgres.yaml` and `redis.yaml` deployed as StatefulSets with PVCs for data durability.
-    *   Gateway, Search, and Inventory deployed with replica pods routing traffic via Services.
+    *   `postgres.yaml` and `redis.yaml` are defined as StatefulSets with PVCs for data durability.
+    *   Gateway, Search, and Inventory are defined as Deployments routing traffic via Services.
     *   Ingress routes port 80/443 traffic directly to the Gateway.
-*   **Domain**: Configured a dynamic domain: `http://aerolock-mohamed-ahmed.duckdns.org/docs`.
 
 ---
 
